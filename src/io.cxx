@@ -30,7 +30,7 @@ Error LoadStrTreeFromBuf(Tree *const tree, const char *buf)
     const char **ptr = &buf;
     // PRINTF_DEBUG("ptr = <%s>\n", ptr);
     *ptr += strlen(*ptr) + 1;
-    DeleteNode(tree->root);
+    DeleteNode(tree->root, tree->DeleteNodeData);
     RETURN_ERROR_IF_FAIL(NewNode(&tree->root, (char *)*ptr));
     // PRINTF_DEBUG("ptr = <%s>\n", ptr);
     *ptr += strlen(*ptr) + 1;

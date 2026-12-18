@@ -51,6 +51,14 @@ void DeleteStr(NodeData_t data);
 
 int main()
 {
+    // На 8
+    // DONE TODO fix memory leaks
+    // TODO compare mode
+    // TODO description mode
+
+    // на 9
+    // TODO графика
+
     Tree *tree = NULL;
     char *inputBuf = NULL;
 
@@ -98,7 +106,7 @@ void DeleteStr(NodeData_t data)
 {
     ASSERT(data);
 
-    // free(data);
+    free(data);
     return;
 }
 

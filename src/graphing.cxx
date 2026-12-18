@@ -57,13 +57,13 @@ Error BuildNodes(const Node *const node, FILE *const output,
 
     if (node->left)
     {
-        fprintf(output, "node_%p -> node_%p\n", node, node->left);
+        fprintf(output, "node_%p -> node_%p [xlabel=\"НЕТ\"]\n", node, node->left);
         RETURN_ERROR_IF_FAIL(BuildNodes(node->left, output, nodeDataToStr));
     }
 
     if (node->right)
     {
-        fprintf(output, "node_%p -> node_%p\n", node, node->right);
+        fprintf(output, "node_%p -> node_%p [xlabel=\"ДА\"]\n", node, node->right);
         RETURN_ERROR_IF_FAIL(BuildNodes(node->right, output, nodeDataToStr));
     }
 

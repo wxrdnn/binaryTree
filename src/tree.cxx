@@ -17,7 +17,7 @@ Error NewNode(Node **nodePtr, NodeData_t data)
     (*nodePtr)->right = NULL;
 
     (*nodePtr)->data = data;
-    (*nodePtr)->_level = -1;
+    (*nodePtr)->_deleteDataOnNodeDelete = false;
 
     return cgSuccessErrorStruct;
 }
@@ -40,9 +40,15 @@ void AddToNode(Node *root, NodeData_t data, TreeChildSide childSide)
     return;
 }
 
-void DeleteNode(Node *node)
+void DeleteNode(Node *node, void (*DeleteNodeData)(NodeData_t))
 {
     ASSERT(node);
+
+    if (node->_deleteDataOnNodeDelete)
+    {
+        DeleteNodeData(node->data);
+    }
+
     free(node);
     return;
 }
@@ -58,13 +64,10 @@ Error NewTree(Tree **treePtr, NodeData_t rootData,
     ALLOCATION_CHECK(treePtr);
 
     RETURN_ERROR_IF_FAIL(NewNode(&(*treePtr)->root, rootData));
-    (*treePtr)->root->_level = 0;
 
     // (*treePtr)->Comp = comp;
     (*treePtr)->NodeDataToStr = nodeDataToStr;
     (*treePtr)->DeleteNodeData = DeleteNodeData;
-    (*treePtr)->elementAmount = 1;
-    (*treePtr)->maxLevel = 0;
 
     return cgSuccessErrorStruct;
 }
@@ -113,9 +116,8 @@ void DeleteAllNodes(Node *root, void (*DeleteNodeData)(NodeData_t))
 
     // fprintf(stderr, "DEBUG: DeleteAllNodes(): root->data=<%s>\n", root->data);
 
-    PRINTF_DEBUG("root->data = <%s>\n", root->data);
-    DeleteNodeData(root->data);
-    DeleteNode(root);
+    // PRINTF_DEBUG("root->data = <%s>\n", root->data);
+    DeleteNode(root, DeleteNodeData);
     return;
 }
 

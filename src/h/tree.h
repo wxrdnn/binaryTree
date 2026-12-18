@@ -18,8 +18,7 @@ struct Node
     Node *right;
     NodeData_t data;
 
-    // meta
-    int _level;
+    bool _deleteDataOnNodeDelete;
 };
 
 struct Tree
@@ -28,17 +27,13 @@ struct Tree
     // int (*Comp)(const void *, const void *);
     void (*NodeDataToStr)(const NodeData_t data, char *const out, const size_t outSize);
     void (*DeleteNodeData)(NodeData_t data);
-
-    // meta
-    size_t elementAmount;
-    unsigned maxLevel;
 };
 
 Error NewNode(Node **nodePtr, NodeData_t data);
 
 void AddToNode(Node *root, NodeData_t data, TreeChildSide childSide);
 
-void DeleteNode(Node *node);
+void DeleteNode(Node *node, void (*DeleteNodeData)(NodeData_t));
 
 Error NewTree(Tree **treePtr, NodeData_t rootData,
               void (*nodeDataToStr)(const NodeData_t data, char *const out, const size_t outSize),
@@ -50,7 +45,7 @@ void DeleteAllNodes(Node *root, void (*DeleteNodeData)(NodeData_t));
 
 // Error AddToTree(Tree *const tree, const NodeData_t data);
 
-Node *FindInTree(Tree *const tree, const NodeData_t dataToSearch, Node **prevOfFoundNode);
+Node *FindInTree(Node *root, const NodeData_t dataToSearch);
 
 Error DumpNodes(const Node *node, char *const out, char **curPtr, const size_t outSize,
                 void (*nodeDataToStr)(const NodeData_t data, char *out, const size_t outSize));

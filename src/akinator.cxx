@@ -55,8 +55,10 @@ Error AskQuestions(Node *const root)
 
             NodeData_t curData = root->data;
             root->data = newQuestion;
+            root->_deleteDataOnNodeDelete = true;
 
             RETURN_ERROR_IF_FAIL(NewNode(&root->right, newData));
+            root->right->_deleteDataOnNodeDelete = true;
             RETURN_ERROR_IF_FAIL(NewNode(&root->left, curData));
         }
     }
